@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <!-- =========================
+         SEO
+    ========================== -->
+
+    <title>B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger</title>
+
+    <meta
+      name="description"
+      content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
+    />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <link
+      rel="canonical"
+      href="https://gordo3d.xyz/b1-battle-droid/"
+    />
+
+    <!-- =========================
+         Open Graph
+    ========================== -->
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:title"
+      content="B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger"
+    />
+
+    <meta
+      property="og:description"
+      content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
+    />
+
+    <meta
+      property="og:url"
+      content="https://gordo3d.xyz/b1-battle-droid/"
+    />
+
+    <meta
+      property="og:site_name"
+      content="GORDO 3D"
+    />
+
+    <meta
+      property="og:image"
+      content="https://gordo3d.xyz/b1-battle-droid/b1_battle_droid_image.png"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
+    />
+
+    <!-- =========================
+         Twitter / X Card
+    ========================== -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger"
+    />
+
+    <meta
+      name="twitter:description"
+      content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://gordo3d.xyz/b1-battle-droid/b1_battle_droid_image.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
+    />
+
+    <!-- =========================
+         Structured Data
+    ========================== -->
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Project Roger, Roger",
+      "headline": "B1 Battle Droid 3D Model",
+      "description": "A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability.",
+      "url": "https://gordo3d.xyz/b1-battle-droid/",
+      "image": "https://gordo3d.xyz/b1-battle-droid/b1_battle_droid_image.png",
+      "creator": {
+        "@type": "Person",
+        "name": "GORDO",
+        "url": "https://gordo3d.xyz/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "GORDO",
+        "url": "https://gordo3d.xyz/"
+      },
+      "keywords": [
+        "B1 Battle Droid",
+        "B1 Battle Droid 3D Model",
+        "Battle Droid 3D Model",
+        "Battle Droid 3D Print",
+        "3D Printed Battle Droid",
+        "B1 Droid Model",
+        "Articulated Battle Droid"
+      ]
+    }
+    </script>
+
+    <!-- =========================
+         Styles
+    ========================== -->
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+        font-family:
+          "Poppins",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+
+      body {
+        color: #f2ede3;
+        background-color: #111111;
+      }
+
+      /* ---------- Colors ---------- */
+
+      .project-title {
+        color: #f2ede3;
+      }
+
+      .project-name {
+        color: #f2ede3;
+      }
+
+      .project-description {
+        color: #d6d0c6;
+      }
+
+      .footer-text {
+        color: rgba(214, 208, 198, 0.6);
+      }
+
+      /* ---------- Print buttons ---------- */
+
+      .print-buttons {
+        width: 100%;
+        max-width: 36rem;
+      }
+
+      .makerworld-link {
+        display: block;
+        width: 100%;
+
+        color: #f2ede3;
+        border: 1px solid rgba(242, 237, 227, 0.35);
+        background: rgba(0, 0, 0, 0.35);
+
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .makerworld-link:hover {
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.6);
+        border-color: rgba(242, 237, 227, 0.75);
+        transform: translateY(-2px);
+      }
+
+      /* ---------- Buy Me a Coffee ---------- */
+
+      .bmc-floating {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 9999;
+      }
+
+      /* ---------- YouTube Playlist ---------- */
+
+      .youtube-floating {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 360px;
+        max-width: calc(100vw - 40px);
+        z-index: 9998;
+
+        background: #111111;
+        border: 1px solid rgba(242, 237, 227, 0.25);
+        border-radius: 10px;
+        overflow: hidden;
+
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .youtube-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 10px 12px;
+
+        color: #f2ede3;
+        background: rgba(0, 0, 0, 0.75);
+
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .youtube-close {
+        border: none;
+        background: transparent;
+
+        color: rgba(242, 237, 227, 0.65);
+
+        font-size: 20px;
+        line-height: 1;
+
+        cursor: pointer;
+        padding: 0 3px;
+
+        transition: color 0.2s ease;
+      }
+
+      .youtube-close:hover {
+        color: #ffffff;
+      }
+
+      .youtube-video {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+
+      .youtube-video iframe {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        border: 0;
+      }
+
+      /* ---------- Droid ---------- */
+
+      .hero-droid {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      /* ---------- Desktop ---------- */
+
+      @media (min-width: 1024px) {
+
+        html,
+        body {
+          height: 100%;
+          overflow: hidden;
+        }
+
+        .hero-droid {
+          max-height: calc(100vh - 150px);
+        }
+
+        .hero-section {
+          height: calc(100vh - 140px);
+        }
+      }
+
+      /* ---------- Mobile / Tablet ---------- */
+
+      @media (max-width: 1023px) {
+
+        body {
+          overflow-y: auto;
+        }
+
+        .hero-section {
+          min-height: auto;
+        }
+
+        .hero-droid {
+          max-height: 55vh;
+        }
+
+        .youtube-floating {
+          right: 10px;
+          bottom: 10px;
+          width: 320px;
+          max-width: calc(100vw - 20px);
+        }
+
+        .bmc-floating {
+          left: 10px;
+          bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-cover bg-center bg-fixed"
+    style="background-image: url('header.007.png');"
+  >
+
+    <main class="min-h-screen flex flex-col">
+
+      <!-- =========================
+           HEADER
+      ========================== -->
+
+      <header class="w-full flex-shrink-0">
+
+        <div class="container mx-auto px-6 py-6">
+
+          <div class="flex items-center justify-between">
+
+            <a
+              href="../index.html"
+              class="text-xl md:text-2xl font-bold no-underline"
+              style="color: #f2ede3;"
+              aria-label="GORDO 3D homepage"
+            >
+              <!--Gordo3d.xyz-->
+            </a>
+
+            <span class="text-sm md:text-base footer-text">
+              <!--View Project Gallery-->
+            </span>
+
+          </div>
+
+        </div>
+
+      </header>
+
+      <!-- =========================
+           HERO
+      ========================== -->
+
+      <section
+        class="hero-section flex items-center overflow-hidden"
+        aria-labelledby="project-title"
+      >
+
+        <div class="container mx-auto px-6">
+
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between"
+          >
+
+            <!-- LEFT COLUMN -->
+
+            <div
+              class="w-full lg:w-1/2 xl:w-2/5 text-center lg:text-left"
+            >
+
+              <p
+                class="uppercase tracking-widest text-sm mb-4"
+                style="color: #c96b3c;"
+              >
+                Project Roger, Roger
+              </p>
+
+              <h1
+                id="project-title"
+                class="project-title text-4xl md:text-5xl xl:text-6xl font-bold leading-tight mb-6"
+              >
+                B1 Battle Droid
+                <br />
+
+                <span class="project-name">
+                  3D Model
+                </span>
+              </h1>
+
+              <p
+                class="project-description text-base md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0"
+              >
+                A highly detailed 3D-printed B1 battle droid replica,
+                designed from scratch with a focus on detail,
+                articulation and printability.
+              </p>
+
+              <!-- PRINT BUTTONS -->
+
+              <div class="print-buttons mx-auto lg:mx-0">
+
+                <a
+                  href="https://makerworld.com/pl/models/3735630-b1-battle-droid-articulated-replica#profileId-4296193"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="makerworld-link px-8 py-4 rounded-lg font-semibold no-underline text-center"
+                  aria-label="Print the Battle Droid on MakerWorld"
+                >
+                  Print the Battle Droid
+                </a>
+
+                <a
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="makerworld-link mt-3 px-8 py-4 rounded-lg font-semibold no-underline text-center"
+                  aria-label="Print the E-5 Blaster Rifle on MakerWorld"
+                >
+                  Print the E-5 Blaster Rifle
+                </a>
+
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+
+            <div
+              class="w-full lg:w-1/2 xl:w-3/5 flex items-center justify-center mt-12 lg:mt-0 lg:pl-12"
+            >
+
+              <img
+                src="b1_battle_droid_image_2_2.png"
+                alt="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
+                class="hero-droid"
+                width="1200"
+                height="1200"
+                fetchpriority="high"
+                decoding="async"
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           FOOTER
+      ========================== -->
+
+      <footer class="w-full flex-shrink-0">
+
+        <div
+          class="container mx-auto px-6 py-6 text-center"
+        >
+
+          <p class="footer-text text-sm">
+            &copy; 2026 GORDO. All rights reserved.
+            Website content and 3D design by GORDO.
+          </p>
+
+        </div>
+
+      </footer>
+
+    </main>
+
+    <!-- =========================
+         Buy Me a Coffee
+    ========================== -->
+
+    <div class="bmc-floating">
+
+      <script
+        type="text/javascript"
+        src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
+        data-name="bmc-button"
+        data-slug="Gordo3DFPV"
+        data-color="#fbda96"
+        data-emoji="☕"
+        data-font="Cookie"
+        data-text="Buy me a coffee"
+        data-outline-color="#000000"
+        data-font-color="#000000"
+        data-coffee-color="#FFDD00"
+      ></script>
+
+    </div>
+
+    <!-- =========================
+         YouTube Tutorial Playlist
+    ========================== -->
+
+    <div
+      class="youtube-floating"
+      id="youtube-playlist"
+    >
+
+      <div class="youtube-header">
+
+        <span>
+          Battle Droid Assembly Guide
+        </span>
+
+        <button
+          type="button"
+          class="youtube-close"
+          onclick="document.getElementById('youtube-playlist').style.display='none';"
+          aria-label="Close YouTube playlist"
+        >
+          &times;
+        </button>
+
+      </div>
+
+      <div class="youtube-video">
+
+        <iframe
+          src="https://www.youtube.com/embed/videoseries?list=PLV1Ag4JeyX_M"
+          title="Battle Droid Assembly Guide"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+
+      </div>
+
+    </div>
+
+  </body>
+</html>
