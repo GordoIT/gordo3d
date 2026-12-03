@@ -5,98 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-    <!-- =========================
-         SEO
-    ========================== -->
-
     <title>B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger</title>
-
     <meta
       name="description"
       content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
     />
-
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large"
-    />
-
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link
       rel="canonical"
       href="https://gordo3d.xyz/b1-battle-droid/"
     />
 
-    <!-- =========================
-         Open Graph
-    ========================== -->
-
-    <meta
-      property="og:type"
-      content="website"
-    />
-
+    <meta property="og:type" content="website" />
     <meta
       property="og:title"
       content="B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger"
     />
-
     <meta
       property="og:description"
       content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
     />
-
     <meta
       property="og:url"
       content="https://gordo3d.xyz/b1-battle-droid/"
     />
-
-    <meta
-      property="og:site_name"
-      content="GORDO 3D"
-    />
-
+    <meta property="og:site_name" content="GORDO 3D" />
     <meta
       property="og:image"
       content="https://gordo3d.xyz/b1-battle-droid/b1_battle_droid_image.png"
     />
-
     <meta
       property="og:image:alt"
       content="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
     />
 
-    <!-- =========================
-         Twitter / X Card
-    ========================== -->
-
-    <meta
-      name="twitter:card"
-      content="summary_large_image"
-    />
-
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="B1 Battle Droid 3D Model &amp; Replica | Project Roger, Roger"
     />
-
     <meta
       name="twitter:description"
       content="A highly detailed 3D-printed B1 battle droid replica, designed from scratch with a focus on detail, articulation and printability."
     />
-
     <meta
       name="twitter:image"
       content="https://gordo3d.xyz/b1-battle-droid/b1_battle_droid_image.png"
     />
-
     <meta
       name="twitter:image:alt"
       content="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
     />
-
-    <!-- =========================
-         Structured Data
-    ========================== -->
 
     <script type="application/ld+json">
     {
@@ -129,10 +88,6 @@
     }
     </script>
 
-    <!-- =========================
-         Styles
-    ========================== -->
-
     <link
       rel="stylesheet"
       href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"
@@ -163,8 +118,6 @@
         background-color: #111111;
       }
 
-      /* ---------- Colors ---------- */
-
       .project-title {
         color: #f2ede3;
       }
@@ -181,8 +134,6 @@
         color: rgba(214, 208, 198, 0.6);
       }
 
-      /* ---------- Print buttons ---------- */
-
       .print-buttons {
         width: 100%;
         max-width: 36rem;
@@ -191,11 +142,9 @@
       .makerworld-link {
         display: block;
         width: 100%;
-
         color: #f2ede3;
         border: 1px solid rgba(242, 237, 227, 0.35);
         background: rgba(0, 0, 0, 0.35);
-
         transition:
           background 0.25s ease,
           border-color 0.25s ease,
@@ -209,83 +158,14 @@
         transform: translateY(-2px);
       }
 
-      /* ---------- Buy Me a Coffee ---------- */
-
       .bmc-floating {
         position: fixed;
         left: 20px;
         bottom: 20px;
         z-index: 9999;
+        transform: scale(0.75);
+        transform-origin: bottom left;
       }
-
-      /* ---------- YouTube Playlist ---------- */
-
-      .youtube-floating {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        width: 360px;
-        max-width: calc(100vw - 40px);
-        z-index: 9998;
-
-        background: #111111;
-        border: 1px solid rgba(242, 237, 227, 0.25);
-        border-radius: 10px;
-        overflow: hidden;
-
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      }
-
-      .youtube-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        padding: 10px 12px;
-
-        color: #f2ede3;
-        background: rgba(0, 0, 0, 0.75);
-
-        font-size: 13px;
-        font-weight: 600;
-      }
-
-      .youtube-close {
-        border: none;
-        background: transparent;
-
-        color: rgba(242, 237, 227, 0.65);
-
-        font-size: 20px;
-        line-height: 1;
-
-        cursor: pointer;
-        padding: 0 3px;
-
-        transition: color 0.2s ease;
-      }
-
-      .youtube-close:hover {
-        color: #ffffff;
-      }
-
-      .youtube-video {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-      }
-
-      .youtube-video iframe {
-        position: absolute;
-        inset: 0;
-
-        width: 100%;
-        height: 100%;
-
-        border: 0;
-      }
-
-      /* ---------- Droid ---------- */
 
       .hero-droid {
         display: block;
@@ -294,10 +174,7 @@
         object-fit: contain;
       }
 
-      /* ---------- Desktop ---------- */
-
       @media (min-width: 1024px) {
-
         html,
         body {
           height: 100%;
@@ -313,10 +190,7 @@
         }
       }
 
-      /* ---------- Mobile / Tablet ---------- */
-
       @media (max-width: 1023px) {
-
         body {
           overflow-y: auto;
         }
@@ -329,16 +203,11 @@
           max-height: 55vh;
         }
 
-        .youtube-floating {
-          right: 10px;
-          bottom: 10px;
-          width: 320px;
-          max-width: calc(100vw - 20px);
-        }
-
         .bmc-floating {
-          left: 10px;
-          bottom: 10px;
+          left: 5px;
+          bottom: 5px;
+          transform: scale(0.5);
+          transform-origin: bottom left;
         }
       }
     </style>
@@ -348,17 +217,10 @@
     class="bg-cover bg-center bg-fixed"
     style="background-image: url('header.007.png');"
   >
-
     <main class="min-h-screen flex flex-col">
 
-      <!-- =========================
-           HEADER
-      ========================== -->
-
       <header class="w-full flex-shrink-0">
-
         <div class="container mx-auto px-6 py-6">
-
           <div class="flex items-center justify-between">
 
             <a
@@ -375,27 +237,17 @@
             </span>
 
           </div>
-
         </div>
-
       </header>
-
-      <!-- =========================
-           HERO
-      ========================== -->
 
       <section
         class="hero-section flex items-center overflow-hidden"
         aria-labelledby="project-title"
       >
-
         <div class="container mx-auto px-6">
-
           <div
             class="flex flex-col lg:flex-row items-center justify-between"
           >
-
-            <!-- LEFT COLUMN -->
 
             <div
               class="w-full lg:w-1/2 xl:w-2/5 text-center lg:text-left"
@@ -414,10 +266,7 @@
               >
                 B1 Battle Droid
                 <br />
-
-                <span class="project-name">
-                  3D Model
-                </span>
+                <span class="project-name">3D Model</span>
               </h1>
 
               <p
@@ -427,8 +276,6 @@
                 designed from scratch with a focus on detail,
                 articulation and printability.
               </p>
-
-              <!-- PRINT BUTTONS -->
 
               <div class="print-buttons mx-auto lg:mx-0">
 
@@ -452,16 +299,22 @@
                   Print the E-5 Blaster Rifle
                 </a>
 
+                <a
+                  href="https://www.youtube.com/playlist?list=PLV1Ag4JeyX_M"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="makerworld-link mt-3 px-8 py-4 rounded-lg font-semibold no-underline text-center"
+                  aria-label="View the Battle Droid assembly tutorial on YouTube"
+                >
+                  View Assembly Tutorial
+                </a>
+
               </div>
-
             </div>
-
-            <!-- RIGHT COLUMN -->
 
             <div
               class="w-full lg:w-1/2 xl:w-3/5 flex items-center justify-center mt-12 lg:mt-0 lg:pl-12"
             >
-
               <img
                 src="b1_battle_droid_image_2_2.png"
                 alt="B1 Battle Droid 3D model and 3D-printed replica designed by GORDO"
@@ -471,42 +324,24 @@
                 fetchpriority="high"
                 decoding="async"
               />
-
             </div>
 
           </div>
-
         </div>
-
       </section>
 
-      <!-- =========================
-           FOOTER
-      ========================== -->
-
       <footer class="w-full flex-shrink-0">
-
-        <div
-          class="container mx-auto px-6 py-6 text-center"
-        >
-
+        <div class="container mx-auto px-6 py-6 text-center">
           <p class="footer-text text-sm">
             &copy; 2026 GORDO. All rights reserved.
             Website content and 3D design by GORDO.
           </p>
-
         </div>
-
       </footer>
 
     </main>
 
-    <!-- =========================
-         Buy Me a Coffee
-    ========================== -->
-
     <div class="bmc-floating">
-
       <script
         type="text/javascript"
         src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
@@ -520,46 +355,6 @@
         data-font-color="#000000"
         data-coffee-color="#FFDD00"
       ></script>
-
-    </div>
-
-    <!-- =========================
-         YouTube Tutorial Playlist
-    ========================== -->
-
-    <div
-      class="youtube-floating"
-      id="youtube-playlist"
-    >
-
-      <div class="youtube-header">
-
-        <span>
-          Battle Droid Assembly Guide
-        </span>
-
-        <button
-          type="button"
-          class="youtube-close"
-          onclick="document.getElementById('youtube-playlist').style.display='none';"
-          aria-label="Close YouTube playlist"
-        >
-          &times;
-        </button>
-
-      </div>
-
-      <div class="youtube-video">
-
-        <iframe
-          src="https://www.youtube.com/embed/videoseries?list=PLV1Ag4JeyX_M"
-          title="Battle Droid Assembly Guide"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-
-      </div>
-
     </div>
 
   </body>
