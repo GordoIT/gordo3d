@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gordo — 3D · FPV · Drones</title>
+
+  <meta
+    name="description"
+    content="Gordo — 3D design, FPV racing, drones and printable projects."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #1768b5;
+      color: #fff;
+      font-family: "Montserrat", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       BLUEPRINT  BACKGROUND
+       ========================================================= */
+
+    .blueprint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      background-color: #1768b5;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,0.12) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.12) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          rgba(255,255,255,0.055) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,0.055) 1px,
+          transparent 1px
+        );
+
+      background-size:
+        80px 80px,
+        80px 80px,
+        20px 20px,
+        20px 20px;
+    }
+
+    .blueprint::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(
+          135deg,
+          transparent 49.8%,
+          rgba(255,255,255,0.045) 50%,
+          transparent 50.2%
+        ),
+        linear-gradient(
+          45deg,
+          transparent 49.8%,
+          rgba(255,255,255,0.035) 50%,
+          transparent 50.2%
+        );
+
+      background-size: 320px 320px;
+    }
+
+    /* =========================================================
+       PAGE
+       ========================================================= */
+
+    .page {
+      width: min(100% - 32px, 560px);
+      margin: 0 auto;
+      padding: 48px 0 34px;
+    }
+
+    /* =========================================================
+       PROFILE
+       ========================================================= */
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 15px;
+
+      border: 3px solid #fff;
+      border-radius: 50%;
+
+      background: rgba(5, 35, 67, 0.72);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-placeholder {
+      font-family: "Rajdhani", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .profile h1 {
+      margin: 0 0 6px;
+
+      font-family: "Rajdhani", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .profile p {
+      margin: 0;
+
+      font-size: 12px;
+      line-height: 1.6;
+
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* =========================================================
+       LINK STACK
+       ========================================================= */
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      position: relative;
+
+      min-height: 68px;
+      padding: 11px 18px 11px 14px;
+
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      color: #fff;
+      text-decoration: none;
+
+      background: rgba(5, 35, 67, 0.73);
+
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 13px;
+
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+
+      transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: rgba(5, 35, 67, 0.84);
+      border-color: #fff;
+    }
+
+    .link-icon {
+      width: 42px;
+      height: 42px;
+
+      flex: 0 0 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-icon svg {
+      width: 31px;
+      height: 31px;
+
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .link-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-title {
+      display: block;
+
+      font-family: "Rajdhani", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+
+      letter-spacing: 0.02em;
+    }
+
+    .link-subtitle {
+      display: block;
+
+      margin-top: 4px;
+
+      font-size: 10.5px;
+      line-height: 1.35;
+
+      color: rgba(255,255,255,0.74);
+    }
+
+    .link-arrow {
+      width: 9px;
+      height: 9px;
+
+      flex: 0 0 9px;
+
+      border-top: 1.5px solid #fff;
+      border-right: 1.5px solid #fff;
+
+      transform: rotate(45deg);
+      margin-right: 2px;
+    }
+
+    /* =========================================================
+       PROJECT THUMBNAILS
+       ========================================================= */
+
+    .project-thumb {
+      width: 42px;
+      height: 42px;
+
+      flex: 0 0 42px;
+
+      overflow: hidden;
+
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 7px;
+
+      background: rgba(255,255,255,0.08);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+    }
+
+    /* =========================================================
+       QUALIFICATIONS
+       ========================================================= */
+
+    .qualification-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .qualification-list span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 18px;
+      padding: 1px 7px;
+
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 4px;
+
+      font-family: "Rajdhani", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* =========================================================
+       SOCIAL ROW
+       ========================================================= */
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .social-card {
+      height: 58px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 13px;
+
+      background: rgba(5, 35, 67, 0.73);
+
+      color: #fff;
+      text-decoration: none;
+
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+
+      transition:
+        transform 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      background: rgba(5, 35, 67, 0.84);
+    }
+
+    .social-card svg {
+      width: 25px;
+      height: 25px;
+
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================
+       SUPPORT
+       ========================================================= */
+
+    .support {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .support-text {
+      margin-bottom: 10px;
+
+      font-size: 10px;
+      letter-spacing: 0.04em;
+
+      color: rgba(255,255,255,0.72);
+    }
+
+    .support-card {
+      width: 100%;
+      min-height: 54px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+
+      border: 1px solid rgba(255,255,255,0.62);
+      border-radius: 11px;
+
+      background: rgba(5, 35, 67, 0.58);
+
+      color: #fff;
+      text-decoration: none;
+
+      font-family: "Rajdhani", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+
+      transition:
+        transform 0.18s ease,
+        background 0.18s ease;
+    }
+
+    .support-card:hover {
+      transform: translateY(-2px);
+      background: rgba(5, 35, 67, 0.76);
+    }
+
+    .support-card svg {
+      width: 20px;
+      height: 20px;
+
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================
+       MOBILE
+       ========================================================= */
+
+    @media (max-width: 430px) {
+
+      .page {
+        width: min(100% - 24px, 560px);
+        padding-top: 34px;
+      }
+
+      .profile {
+        margin-bottom: 24px;
+      }
+
+      .profile-photo {
+        width: 96px;
+        height: 96px;
+      }
+
+      .profile h1 {
+        font-size: 29px;
+      }
+
+      .profile p {
+        font-size: 11px;
+      }
+
+      .link-card {
+        min-height: 64px;
+        padding-left: 12px;
+        padding-right: 15px;
+      }
+
+      .link-title {
+        font-size: 16px;
+      }
+
+      .link-subtitle {
+        font-size: 10px;
+      }
+
+      .project-thumb,
+      .link-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+      }
+
+      .social-row {
+        gap: 9px;
+      }
+
+      .social-card {
+        height: 54px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="blueprint"></div>
+
+  <main class="page">
+
+    <!-- =======================================================
+         PROFILE
+         ======================================================== -->
+
+    <header class="profile">
+
+      <div class="profile-photo">
+
+        <img src="gordo_3d_fpv.png" alt="Gordo">
+
+
+      </div>
+
+      <h1>Gordo</h1>
+
+      <p>
+        3D designer, drone pilot & instructor.
+      </p>
+
+    </header>
+
+
+    <!-- =======================================================
+         LINKS
+         ======================================================== -->
+
+    <section class="links">
+
+
+      <!-- =====================================================
+           PROJECT ROGER ROGER
+           ====================================================== -->
+
+      <a
+        class="link-card"
+        href="b1-battle-droid/index.html"
+      >
+
+        <div class="project-thumb">
+          <img
+            src="b1-battle-droid.webp"
+            alt="B1 Battle Droid"
+          >
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            Project Roger Roger
+          </span>
+
+          <span class="link-subtitle">
+            B1 Battle Droid · 3D printable replica
+          </span>
+
+        </div>
+
+        <span class="link-arrow"></span>
+
+      </a>
+
+
+      <!-- =====================================================
+           PROJECT GREEN OWL
+           ====================================================== -->
+
+      <a
+        class="link-card"
+        href="https://makerworld.com/en/collections/7458637-duolingo-collectible-figurines"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <div class="project-thumb">
+          <img
+            src="duolingo.webp"
+            alt="Duolingo collectible figurines"
+          >
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            Project Green Owl
+          </span>
+
+          <span class="link-subtitle">
+            Duolingo collectible figurines
+          </span>
+
+        </div>
+
+        <span class="link-arrow"></span>
+
+      </a>
+
+
+      <!-- =====================================================
+           FPV RACING PILOT
+           ====================================================== -->
+
+      <a
+        class="link-card"
+        href="https://whoopofpoland.pl/pilots/gordo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <div class="project-thumb">
+          <img
+            src="gordo-fpv.webp"
+            alt="Gordo racing"
+          >
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            FPV racing pilot
+          </span>
+
+          <span class="link-subtitle">
+            Whoop of Poland · pilot profile
+          </span>
+
+        </div>
+
+        <span class="link-arrow"></span>
+
+      </a>
+
+
+      <!-- =====================================================
+           DRONE QUALIFICATIONS
+           ====================================================== -->
+
+      <div class="link-card">
+
+        <div class="project-thumb">
+          <img
+            src="gordo-pilot.webp"
+            alt="Gordo racing"
+          >
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            Drone qualifications
+          </span>
+
+          <div class="qualification-list">
+
+            <span>A1</span>
+            <span>A2</span>
+            <span>A3</span>
+            <span>STS-01</span>
+            <span>STS-02</span>
+            <span>INS</span>
+            <span>Agro</span>
+            <span>DJI Delivery Engineer</span>
+            <span>DJI Dock Engineer</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           WORK WITH ME
+           ====================================================== -->
+
+      <a
+        class="link-card"
+        href="mailto:gordo3dfpv@pm.me"
+      >
+
+        <div class="link-icon">
+
+          <!-- envelope -->
+
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <rect
+              x="4"
+              y="7"
+              width="24"
+              height="18"
+              rx="2.5"
+            ></rect>
+
+            <path d="M5 9L16 18L27 9"></path>
+
+          </svg>
+
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            Work with me
+          </span>
+
+          <span class="link-subtitle">
+            Drone pilot · 3D designer · gordo3dfpv@pm.me
+          </span>
+
+        </div>
+
+        <span class="link-arrow"></span>
+
+      </a>
+
+
+      <!-- =====================================================
+           MAKERWORLD
+           ====================================================== -->
+
+      <a
+        class="link-card"
+        href="https://makerworld.com/en/@gordo3D/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <div class="link-icon">
+
+          <!-- simple 3D cube -->
+
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <path d="M16 4L27 10V22L16 28L5 22V10L16 4Z"></path>
+
+            <path d="M5 10L16 16L27 10"></path>
+
+            <path d="M16 16V28"></path>
+
+          </svg>
+
+        </div>
+
+        <div class="link-text">
+
+          <span class="link-title">
+            Makerworld
+          </span>
+
+          <span class="link-subtitle">
+            3D models & printable projects
+          </span>
+
+        </div>
+
+        <span class="link-arrow"></span>
+
+      </a>
+
+
+      <!-- =====================================================
+           SOCIALS
+           ====================================================== -->
+
+      <div class="social-row">
+
+
+        <!-- YouTube -->
+
+        <a
+          class="social-card"
+          href="https://www.youtube.com/@Gordo-3D-FPV"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+        >
+
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <rect
+              x="4"
+              y="8"
+              width="24"
+              height="16"
+              rx="4"
+            ></rect>
+
+            <path
+              d="M13 12L22 16L13 20V12Z"
+              fill="#fff"
+              stroke="none"
+            ></path>
+
+          </svg>
+
+        </a>
+
+
+        <!-- Instagram -->
+
+        <a
+          class="social-card"
+          href="https://www.instagram.com/gordo3dfpv/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <rect
+              x="5"
+              y="5"
+              width="22"
+              height="22"
+              rx="6"
+            ></rect>
+
+            <circle
+              cx="16"
+              cy="16"
+              r="5"
+            ></circle>
+
+            <circle
+              cx="23"
+              cy="9"
+              r="1.2"
+              fill="#fff"
+              stroke="none"
+            ></circle>
+
+          </svg>
+
+        </a>
+
+
+        <!-- Pinterest -->
+
+        <a
+          class="social-card"
+          href="https://pin.it/4pcwpZibP"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Pinterest"
+        >
+
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+
+            <circle
+              cx="16"
+              cy="16"
+              r="11"
+            ></circle>
+
+            <path
+              d="M13 25L15.5 18"
+            ></path>
+
+            <path
+              d="M15.5 18C14 17 13 15.7 13 14
+                 C13 11.6 15 10 17.5 10
+                 C20.4 10 22 11.8 22 14.1
+                 C22 17.2 20.2 19.3 17.8 19.3
+                 C16.8 19.3 15.9 18.8 15.5 18"
+            ></path>
+
+          </svg>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         SUPPORT
+         ======================================================== -->
+
+    <section class="support">
+
+      <div class="support-text">
+        Want to support my work?
+      </div>
+
+      <a
+        class="support-card"
+        href="https://buymeacoffee.com/gordo3dfpv"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+
+        <!-- coffee cup -->
+
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+
+          <path
+            d="M6 11H23V19
+               C23 23 20 25 14.5 25
+               C9 25 6 23 6 19V11Z"
+          ></path>
+
+          <path
+            d="M23 14H25
+               C27 14 28 15.5 28 17.5
+               C28 19.5 26.5 21 24 21H23"
+          ></path>
+
+          <path d="M10 7C9 5.5 10 4 11 3"></path>
+          <path d="M15 7C14 5.5 15 4 16 3"></path>
+
+        </svg>
+
+        <span>
+          Buy Me a Coffee
+        </span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
